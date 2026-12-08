@@ -1,0 +1,15 @@
+3D tooth model
+==============
+
+File: maxillary-first-molar.glb
+Model: Upper left first molar (anatomical tooth)
+Source: University of Dundee, School of Dentistry, via
+        https://github.com/sameralseedbth-Dental/dental-3d-models
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/
+
+The mesh and its embedded enamel/normal textures are derived from the source
+above, optimised with glTF Transform (meshopt geometry, WebP textures, texture
+size 1024 px, ~85% mesh vertices retained). Adapted under CC BY 4.0.
+Material response (enamel gloss, clearcoat and lighting) is adjusted at runtime
+in components/3d/ToothModel.tsx.
