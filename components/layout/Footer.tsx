@@ -18,8 +18,8 @@ export default function Footer() {
             </span>
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
-            Your smile, our speciality. Dental care in Boloor, Mangaluru, with a
-            considered range of treatments for every stage of life.
+            {clinic.tagline} Dental care in {clinic.neighbourhood}, {clinic.city},
+            with a considered range of treatments for every stage of life.
           </p>
           <Link
             href="/contact"
@@ -99,8 +99,8 @@ export default function Footer() {
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© {clinic.name}. All rights reserved.</p>
           <p>
-            Gallery images are illustrative stock photographs from Pexels, not
-            photographs of the clinic.
+            Demo website — details are fictional and gallery images are free
+            stock photographs.
           </p>
         </div>
       </div>

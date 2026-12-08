@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
 import ServiceCard from "@/components/services/ServiceCard";
-import { featuredServices } from "@/lib/data";
+import { clinic, featuredServices } from "@/lib/data";
 
 export default function ServicesPreview() {
   return (
@@ -17,7 +17,7 @@ export default function ServicesPreview() {
                 <br className="hidden sm:block" /> your dental journey
               </>
             }
-            description="A selection of the treatments available at Speciality Dental Clinic."
+            description={`A selection of the treatments available at ${clinic.name}.`}
           />
           <Link
             href="/services"

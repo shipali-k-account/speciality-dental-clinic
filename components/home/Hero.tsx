@@ -34,7 +34,7 @@ export default function Hero() {
           <motion.div {...rise(0.05)}>
             <span className="eyebrow eyebrow-light">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {clinic.name} · Mangaluru
+              {clinic.name} · {clinic.city}
             </span>
           </motion.div>
 
@@ -44,14 +44,14 @@ export default function Hero() {
           >
             <span className="heading-gradient-light">Your Smile,</span>
             <br />
-            <span className="heading-gradient-light">Our Speciality.</span>
+            <span className="heading-gradient-light">Our Priority.</span>
           </motion.h1>
 
           <motion.p
             {...rise(0.24)}
             className="mt-7 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
           >
-            A thoughtfully rounded range of dental care in Boloor, Mangaluru —
+            A thoughtfully rounded range of dental care in {clinic.neighbourhood}, {clinic.city} —
             from routine check-ups and cleaning to restorative, cosmetic, laser
             and paediatric treatments.
           </motion.p>
@@ -73,7 +73,7 @@ export default function Hero() {
           >
             <li className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-sky-200" aria-hidden="true" />
-              Boloor, Mangaluru
+              {clinic.neighbourhood}, {clinic.city}
             </li>
             <li className="flex items-center gap-2">
               <Clock3 className="h-4 w-4 text-sky-200" aria-hidden="true" />

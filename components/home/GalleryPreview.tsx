@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
-import { localGalleryImages } from "@/lib/gallery-local";
+import { galleryImages } from "@/lib/data";
 
 export default function GalleryPreview() {
   return (
@@ -29,7 +29,7 @@ export default function GalleryPreview() {
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-3">
-          {localGalleryImages.slice(0, 3).map((image) => (
+          {galleryImages.slice(0, 3).map((image) => (
             <Link
               key={image.id}
               href="/gallery"

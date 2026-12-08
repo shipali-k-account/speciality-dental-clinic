@@ -5,6 +5,7 @@ import GlassCard from "@/components/common/GlassCard";
 import SectionHeading from "@/components/common/SectionHeading";
 import ContactDetails from "@/components/contact/ContactDetails";
 import OpeningHours from "@/components/contact/OpeningHours";
+import { clinic } from "@/lib/data";
 
 export default function VisitUs() {
   return (
@@ -15,11 +16,11 @@ export default function VisitUs() {
             eyebrow="Visit us"
             title={
               <>
-                Find us in Boloor,
-                <br className="hidden sm:block" /> Mangaluru
+                Find us in {clinic.neighbourhood},
+                <br className="hidden sm:block" /> {clinic.city}
               </>
             }
-            description="Second floor, Mahendra Arcade, KRR Road, Kodailbail. Call us with any questions about treatments or opening hours."
+            description={`${clinic.addressLines.join(", ")}. Call us with any questions about treatments or opening hours.`}
           />
           <Link
             href="/contact"

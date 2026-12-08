@@ -29,14 +29,26 @@ export interface ServiceCategory {
   services: Service[];
 }
 
+export type GalleryCategory = "Clinic" | "Treatment" | "Equipment" | "Care";
+
+export type GalleryFilter = "All" | GalleryCategory;
+
 export interface GalleryImage {
   id: string;
   title: string;
-  category: "Clinic interiors" | "Treatment rooms" | "Equipment" | "Care & comfort";
+  category: GalleryCategory;
   src: string;
-  name: string;
-  photographer: string;
   alt: string;
+  width: number;
+  height: number;
+}
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  qualification: string;
+  experience: string;
+  bio: string;
 }
 
 export interface OpeningHour {

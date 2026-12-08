@@ -10,12 +10,8 @@ import {
   ImageOff,
   X,
 } from "lucide-react";
-import {
-  localGalleryFilters,
-  localGalleryImages,
-  type LocalGalleryFilter,
-  type LocalGalleryImage,
-} from "@/lib/gallery-local";
+import { clinic, galleryFilters, galleryImages } from "@/lib/data";
+import type { GalleryFilter, GalleryImage } from "@/types";
 
 function GalleryTile({
   image,
@@ -23,7 +19,7 @@ function GalleryTile({
   reducedMotion,
   onOpen,
 }: {
-  image: LocalGalleryImage;
+  image: GalleryImage;
   index: number;
   reducedMotion: boolean;
   onOpen: () => void;
@@ -81,7 +77,7 @@ function GalleryTile({
   );
 }
 
-function LightboxImage({ image }: { image: LocalGalleryImage }) {
+function LightboxImage({ image }: { image: GalleryImage }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -107,14 +103,14 @@ function LightboxImage({ image }: { image: LocalGalleryImage }) {
 }
 
 export default function GalleryGrid() {
-  const [filter, setFilter] = useState<LocalGalleryFilter>("All");
+  const [filter, setFilter] = useState<GalleryFilter>("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const reducedMotion = Boolean(useReducedMotion());
 
   const visible =
     filter === "All"
-      ? localGalleryImages
-      : localGalleryImages.filter((image) => image.category === filter);
+      ? galleryImages
+      : galleryImages.filter((image) => image.category === filter);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const step = useCallback(
@@ -150,14 +146,14 @@ export default function GalleryGrid() {
       <div className="container-page">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm text-slate-500">
-            {visible.length} clinic {visible.length === 1 ? "photograph" : "photographs"}
+            {visible.length} {visible.length === 1 ? "photograph" : "photographs"}
           </p>
           <div
             className="flex flex-wrap gap-2"
             role="group"
             aria-label="Filter gallery photographs"
           >
-            {localGalleryFilters.map((item) => (
+            {galleryFilters.map((item) => (
               <button
                 key={item}
                 type="button"
@@ -224,7 +220,7 @@ export default function GalleryGrid() {
                   <div>
                     <p className="font-semibold text-white">{active.title}</p>
                     <p className="mt-1 text-xs text-slate-400">
-                      Speciality Dental Clinic · {active.category}
+                      {clinic.name} · {active.category}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-3">

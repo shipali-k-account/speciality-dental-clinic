@@ -10,8 +10,7 @@ import { clinic } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description:
-    "Contact Speciality Dental Clinic in Boloor, Mangaluru. Find the address, phone number, opening hours, map and enquiry form.",
+  description: `Contact ${clinic.name} in ${clinic.neighbourhood}, ${clinic.city}. Find the address, phone number, opening hours, map and enquiry form.`,
 };
 
 export default function ContactPage() {
@@ -49,7 +48,7 @@ export default function ContactPage() {
                 Find the clinic
               </span>
               <h2 className="heading-gradient mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-                Mahendra Arcade, Boloor
+                {clinic.neighbourhood}, {clinic.city}
               </h2>
             </div>
             <a
@@ -65,7 +64,7 @@ export default function ContactPage() {
 
           <div className="mt-7 overflow-hidden rounded-[2rem] border border-white/80 bg-white/60 p-2 shadow-[0_30px_70px_-45px_rgba(6,34,58,0.7)]">
             <iframe
-              title="Map showing the approximate location of Mahendra Arcade, KRR Road, Boloor, Mangaluru"
+              title={`Map showing ${clinic.neighbourhood}, ${clinic.city}`}
               src={clinic.mapEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -74,8 +73,8 @@ export default function ContactPage() {
             />
           </div>
           <p className="mt-4 text-xs text-slate-400">
-            The map shows the address area. Confirm the exact suite with the
-            clinic before your visit.
+            Demo website — the map points to the neighbourhood only, not a real
+            clinic address.
           </p>
         </div>
       </section>

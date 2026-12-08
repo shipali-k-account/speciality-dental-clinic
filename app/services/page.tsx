@@ -3,12 +3,11 @@ import ServiceCategories from "@/components/services/ServiceCategories";
 import PageIntro from "@/components/common/PageIntro";
 import CallClinicButton from "@/components/common/CallClinicButton";
 import CtaBand from "@/components/common/CtaBand";
-import { allServices } from "@/lib/data";
+import { allServices, clinic } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Our Services",
-  description:
-    "Explore the dental treatments offered at Speciality Dental Clinic in Boloor, Mangaluru, including check-ups, cosmetic dentistry, root canals, laser dentistry and paediatric care.",
+  description: `Explore the dental treatments featured at ${clinic.name} in ${clinic.city}, including check-ups, cosmetic dentistry, root canals, laser dentistry and paediatric care.`,
 };
 
 export default function ServicesPage() {

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import GlassCard from "@/components/common/GlassCard";
 import SectionHeading from "@/components/common/SectionHeading";
-import { aboutImage } from "@/lib/data";
+import { aboutImage, clinic } from "@/lib/data";
 
 export default function AboutPreview() {
   return (
@@ -25,9 +25,9 @@ export default function AboutPreview() {
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </span>
             <p className="text-sm font-medium leading-snug text-navy">
-              Boloor, Mangaluru
+              {clinic.neighbourhood}, {clinic.city}
               <span className="mt-1 block text-xs font-normal text-slate-500">
-                2nd Floor, Mahendra Arcade
+                {clinic.addressLines[0]}
               </span>
             </p>
           </GlassCard>
@@ -42,12 +42,12 @@ export default function AboutPreview() {
                 <br className="hidden sm:block" /> your smile in focus
               </>
             }
-            description="Speciality Dental Clinic is a dental practice in Boloor, Mangaluru, offering a broad range of treatments from everyday check-ups to restorative, cosmetic, laser and paediatric care."
+            description={`${clinic.name} is a dental practice in ${clinic.neighbourhood}, ${clinic.city}, offering a broad range of treatments from everyday check-ups to restorative, cosmetic, laser and paediatric care.`}
           />
           <p className="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
-            You can find us on the second floor of Mahendra Arcade on KRR Road,
-            Kodailbail, with opening hours across Monday to Saturday. Call us to
-            ask about a treatment or to plan a visit.
+            You can find us at {clinic.addressLines.join(", ")}, with opening
+            hours across Monday to Saturday. Call us to ask about a treatment or
+            to plan a visit.
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -73,7 +73,7 @@ export default function AboutPreview() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <p className="mt-4 text-xs text-slate-400">
-            Photograph shown is illustrative stock imagery from Pexels.
+            Demo website — photograph is illustrative stock imagery.
           </p>
         </div>
       </div>

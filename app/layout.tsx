@@ -20,18 +20,16 @@ export const metadata: Metadata = {
     default: `${clinic.name} | ${clinic.tagline}`,
     template: `%s | ${clinic.name}`,
   },
-  description:
-    "Speciality Dental Clinic in Boloor, Mangaluru offers a wide range of dental treatments, from routine check-ups and cleaning to restorative, cosmetic, laser and paediatric dentistry. Call 0824 249 3581.",
+  description: `${clinic.name} in ${clinic.neighbourhood}, ${clinic.city} offers a wide range of dental treatments, from routine check-ups and cleaning to restorative, cosmetic, laser and paediatric dentistry. Call ${clinic.phoneDisplay}.`,
   keywords: [
-    "dental clinic Mangaluru",
-    "dentist Boloor",
-    "Speciality Dental Clinic",
-    "dental care Kodailbail",
+    "dental clinic Bengaluru",
+    "dentist Indiranagar",
+    "Smile Studio Dental Clinic",
+    "dental care Bengaluru",
   ],
   openGraph: {
     title: `${clinic.name} | ${clinic.tagline}`,
-    description:
-      "Dental care in Boloor, Mangaluru. Explore our services and opening hours.",
+    description: `Dental care in ${clinic.neighbourhood}, ${clinic.city}. Explore our services and opening hours.`,
     type: "website",
     locale: "en_IN",
   },

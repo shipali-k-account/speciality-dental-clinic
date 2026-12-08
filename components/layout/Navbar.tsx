@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navigation } from "@/lib/data";
+import { clinic, navigation } from "@/lib/data";
 import CallClinicButton from "@/components/common/CallClinicButton";
 import ToothIcon from "@/components/common/ToothIcon";
 
@@ -36,17 +36,17 @@ export default function Navbar() {
         <Link
           href="/"
           className="group flex items-center gap-3 rounded-xl text-white"
-          aria-label="Speciality Dental Clinic — home"
+          aria-label={`${clinic.name} — home`}
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-gradient-to-br from-sky-300/90 to-ocean/70 text-ink shadow-[0_8px_24px_-8px_rgba(90,200,240,0.8)] transition-transform duration-300 group-hover:-rotate-6">
             <ToothIcon className="h-7 w-7" />
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-[1.05rem] font-semibold tracking-tight">
-              Speciality Dental
+              {clinic.shortName}
             </span>
             <span className="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.24em] text-sky-200/80">
-              Clinic · Mangaluru
+              Clinic · {clinic.city}
             </span>
           </span>
         </Link>

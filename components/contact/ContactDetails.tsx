@@ -1,4 +1,4 @@
-import { MapPin, Navigation, Phone } from "lucide-react";
+import { Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { clinic } from "@/lib/data";
 
 interface ContactDetailsProps {
@@ -48,6 +48,21 @@ export default function ContactDetails({ dark = false }: ContactDetailsProps) {
             </a>
           </p>
         </div>
+        <div className="flex gap-3">
+          <Mail className={`mt-0.5 h-5 w-5 shrink-0 ${label}`} aria-hidden="true" />
+          <p className="leading-relaxed">
+            <span className={`font-semibold ${dark ? "text-white" : "text-navy"}`}>
+              Email
+            </span>
+            <br />
+            <a
+              href={`mailto:${clinic.email}`}
+              className={`inline-block transition-colors ${label} hover:underline`}
+            >
+              {clinic.email}
+            </a>
+          </p>
+        </div>
       </address>
       <a
         href={clinic.mapLink}
@@ -63,7 +78,7 @@ export default function ContactDetails({ dark = false }: ContactDetailsProps) {
         Get directions
       </a>
       <p className={`mt-3 text-xs ${dark ? "text-slate-500" : "text-slate-400"}`}>
-        No public email address has been confirmed for this clinic yet.
+        Demo website — the contact details above are fictional.
       </p>
     </div>
   );

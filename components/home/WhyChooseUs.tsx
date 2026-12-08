@@ -1,7 +1,7 @@
 import { CalendarCheck2, Clock3, MapPin, ShieldCheck } from "lucide-react";
 import GlassCard from "@/components/common/GlassCard";
 import SectionHeading from "@/components/common/SectionHeading";
-import { allServices } from "@/lib/data";
+import { allServices, clinic } from "@/lib/data";
 
 const facts = [
   {
@@ -12,7 +12,7 @@ const facts = [
   {
     icon: Clock3,
     title: "Saturday opening",
-    text: "Open 2:00 PM – 7:00 PM on Saturdays, and 11:00 AM – 7:00 PM Monday to Friday.",
+    text: "Open 10:00 AM – 2:00 PM on Saturdays, and 9:30 AM – 6:30 PM Monday to Friday.",
   },
   {
     icon: CalendarCheck2,
@@ -21,8 +21,8 @@ const facts = [
   },
   {
     icon: MapPin,
-    title: "Local to Boloor",
-    text: "Second floor, Mahendra Arcade, KRR Road, Kodailbail, Mangaluru.",
+    title: `Local to ${clinic.neighbourhood}`,
+    text: clinic.addressLines.join(", "),
   },
 ];
 

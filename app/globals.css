@@ -53,6 +53,10 @@ body {
   padding-block: clamp(4.5rem, 9vw, 8.5rem);
 }
 
+.home-sections .section-shell {
+  padding-block: clamp(2.75rem, 5vw, 5rem);
+}
+
 .glass {
   background: linear-gradient(
     145deg,

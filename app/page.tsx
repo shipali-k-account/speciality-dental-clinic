@@ -7,7 +7,7 @@ import VisitUs from "@/components/home/VisitUs";
 
 export default function HomePage() {
   return (
-    <main id="main" className="flex-1">
+    <main id="main" className="home-sections flex-1">
       <Hero />
       <AboutPreview />
       <ServicesPreview />
