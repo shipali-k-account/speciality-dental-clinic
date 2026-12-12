@@ -18,7 +18,7 @@ export default function ServiceCategories() {
           ))}
         </nav>
 
-        <div className="mt-16 space-y-20">
+        <div className="mt-12 space-y-14">
           {serviceCategories.map((category) => (
             <section
               key={category.id}

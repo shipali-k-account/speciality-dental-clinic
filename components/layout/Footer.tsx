@@ -5,8 +5,7 @@ import ToothIcon from "@/components/common/ToothIcon";
 
 export default function Footer() {
   return (
-    <footer className="surface-dark relative overflow-hidden border-t border-white/10 text-slate-300">
-      <div className="grid-glow pointer-events-none absolute inset-0 opacity-70" />
+    <footer className="surface-footer relative overflow-hidden border-t border-white/10 text-slate-300">
       <div className="container-page relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-18">
         <div>
           <div className="flex items-center gap-3 text-white">

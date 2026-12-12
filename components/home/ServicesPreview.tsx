@@ -10,7 +10,6 @@ export default function ServicesPreview() {
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Popular services"
             title={
               <>
                 Care for every part of
@@ -28,7 +27,7 @@ export default function ServicesPreview() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featuredServices.map((service, index) => (
             <ServiceCard key={service.name} service={service} index={index} />
           ))}

@@ -38,8 +38,6 @@ function AnatomicalTooth() {
         clearcoatRoughness: 0.13,
         envMapIntensity: 1.25,
       });
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
     });
 
     const box = new THREE.Box3().setFromObject(clone);
@@ -82,13 +80,7 @@ function Studio() {
   return (
     <>
       <ambientLight intensity={0.5} color="#eaf6ff" />
-      <directionalLight
-        position={[4, 6, 5]}
-        intensity={3.2}
-        color="#ffffff"
-        castShadow
-        shadow-mapSize={[512, 512]}
-      />
+      <directionalLight position={[4, 6, 5]} intensity={3.2} color="#ffffff" />
       <directionalLight
         position={[-5, 1, -2]}
         intensity={1.7}
@@ -101,7 +93,7 @@ function Studio() {
         intensity={38}
         color="#ffffff"
       />
-      <Environment resolution={128}>
+      <Environment resolution={64}>
         <Lightformer
           form="rect"
           intensity={3.5}
@@ -142,6 +134,7 @@ function Studio() {
         scale={3.6}
         blur={2.8}
         far={3}
+        frames={1}
         resolution={256}
         color="#062a44"
       />
@@ -158,8 +151,7 @@ export default function ToothModel() {
     >
       <Canvas
         camera={{ position: [0, 0.1, 5.4], fov: 36 }}
-        dpr={[1, 1.5]}
-        shadows
+        dpr={[1, 1.25]}
         gl={{
           antialias: true,
           alpha: true,

@@ -10,7 +10,6 @@ export default function GalleryPreview() {
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Gallery"
             title={
               <>
                 A closer look at
@@ -28,7 +27,7 @@ export default function GalleryPreview() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {galleryImages.slice(0, 3).map((image) => (
             <Link
               key={image.id}

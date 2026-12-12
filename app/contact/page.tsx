@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
 import PageIntro from "@/components/common/PageIntro";
 import GlassCard from "@/components/common/GlassCard";
 import CallClinicButton from "@/components/common/CallClinicButton";
@@ -11,21 +10,21 @@ import { clinic } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Contact Us",
   description: `Contact ${clinic.name} in ${clinic.neighbourhood}, ${clinic.city}. Find the address, phone number, opening hours, map and enquiry form.`,
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <main id="main" className="flex-1">
       <PageIntro
-        eyebrow="Contact us"
         title="We'd love to hear from you"
-        description="Call during opening hours, find directions to the clinic, or share an enquiry using the form below."
+        description="Call during opening hours, find directions to the clinic, or share an enquiry using the form."
       >
         <CallClinicButton />
       </PageIntro>
 
       <section className="section-shell">
-        <div className="container-page grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="container-page grid items-start gap-6 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="space-y-6">
             <GlassCard className="p-7 sm:p-9">
               <ContactDetails />
@@ -35,48 +34,39 @@ export default function ContactPage() {
             </GlassCard>
           </div>
 
-          <EnquiryForm />
-        </div>
-      </section>
+          <div className="space-y-6">
+            <EnquiryForm />
 
-      <section className="pb-22 sm:pb-28">
-        <div className="container-page">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="eyebrow">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                Find the clinic
-              </span>
-              <h2 className="heading-gradient mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-                {clinic.neighbourhood}, {clinic.city}
-              </h2>
-            </div>
-            <a
-              href={clinic.mapLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-ocean transition-colors hover:text-navy"
-            >
-              Open in Google Maps
-              <span aria-hidden="true">↗</span>
-            </a>
+            <GlassCard className="overflow-hidden p-2" interactive={false}>
+              <div className="flex items-center justify-between gap-4 px-4 pb-3 pt-2">
+                <h3 className="text-sm font-semibold tracking-tight text-navy">
+                  Find the clinic
+                </h3>
+                <a
+                  href={clinic.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ocean transition-colors hover:text-navy"
+                >
+                  Open in Maps
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <iframe
+                title={`Map showing ${clinic.neighbourhood}, ${clinic.city}`}
+                src={clinic.mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-64 w-full rounded-2xl border-0 sm:h-72"
+                allowFullScreen
+              />
+            </GlassCard>
           </div>
-
-          <div className="mt-7 overflow-hidden rounded-[2rem] border border-white/80 bg-white/60 p-2 shadow-[0_30px_70px_-45px_rgba(6,34,58,0.7)]">
-            <iframe
-              title={`Map showing ${clinic.neighbourhood}, ${clinic.city}`}
-              src={clinic.mapEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-[22rem] w-full rounded-[1.5rem] border-0 sm:h-[30rem]"
-              allowFullScreen
-            />
-          </div>
-          <p className="mt-4 text-xs text-slate-400">
-            Demo website — the map points to the neighbourhood only, not a real
-            clinic address.
-          </p>
         </div>
+        <p className="container-page mt-4 text-xs text-slate-400">
+          Demo website — the map points to the neighbourhood only, not a real
+          clinic address.
+        </p>
       </section>
     </main>
   );

@@ -1,17 +1,22 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CircleCheck, MessageSquareText, RotateCcw, Send } from "lucide-react";
-import { allServices } from "@/lib/data";
+import {
+  CircleCheck,
+  MessageCircle,
+  MessageSquareText,
+  RotateCcw,
+  Send,
+} from "lucide-react";
+import { clinic } from "@/lib/data";
 
-type FieldName = "name" | "phone" | "service" | "message";
+type FieldName = "name" | "phone" | "message";
 
 type FormValues = Record<FieldName, string>;
 
 const initialValues: FormValues = {
   name: "",
   phone: "",
-  service: "",
   message: "",
 };
 
@@ -23,7 +28,6 @@ function validate(values: FormValues): Partial<Record<FieldName, string>> {
   if (name.length < 2) errors.name = "Please enter the patient's name.";
   if (!/^[6-9]\d{9}$/.test(phone))
     errors.phone = "Please enter a valid 10-digit Indian mobile number.";
-  if (!values.service) errors.service = "Please choose a service.";
   if (values.message.trim().length < 10)
     errors.message = "Please write at least 10 characters.";
 
@@ -36,21 +40,62 @@ const compactLabel = "mb-1 block text-xs font-medium text-navy";
 export default function EnquiryForm() {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const [serverError, setServerError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const update = (field: FieldName, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
+    setServerError("");
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors = validate(values);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) setSubmitted(true);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
+    setServerError("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          phone: values.phone,
+          message: values.message.trim(),
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        fieldErrors?: Record<string, string>;
+      };
+
+      if (!response.ok) {
+        if (data.fieldErrors) {
+          setErrors(data.fieldErrors as Partial<Record<FieldName, string>>);
+        }
+        setServerError(data.error ?? "Could not send your enquiry.");
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setServerError("Network error. Please check your connection and retry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
+    const whatsappMessage = encodeURIComponent(
+      `Hello ${clinic.name}, I'm ${values.name.trim()}. ${values.message.trim()}`,
+    );
+
     return (
       <div
         role="status"
@@ -60,26 +105,26 @@ export default function EnquiryForm() {
           <CircleCheck className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
         </span>
         <h3 className="mt-4 text-xl font-semibold tracking-tight text-navy">
-          Enquiry details checked
+          Enquiry received
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Thank you, {values.name.trim().split(" ")[0]}. Nothing has been sent
-          or stored — this preview only checks your details.
+          Thank you, {values.name.trim().split(" ")[0]}. Your enquiry has been
+          saved and the clinic will call you back during opening hours.
         </p>
         <div className="mt-4 w-full rounded-2xl border border-white/80 bg-white/60 p-4 text-sm text-slate-600">
           <p>
-            <span className="font-semibold text-navy">Service:</span>{" "}
-            {values.service}
-          </p>
-          <p className="mt-1.5">
-            <span className="font-semibold text-navy">Phone:</span>{" "}
-            {values.phone}
+            <span className="font-semibold text-navy">Phone:</span> {values.phone}
           </p>
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-slate-500">
-          Delivery can be connected once the clinic confirms WhatsApp or a
-          backend. For urgent needs, call the clinic during opening hours.
-        </p>
+        <a
+          href={`https://wa.me/${clinic.whatsappNumber}?text=${whatsappMessage}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary mt-4 w-full !py-2.5"
+        >
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          Continue on WhatsApp
+        </a>
         <button
           type="button"
           onClick={() => {
@@ -90,7 +135,7 @@ export default function EnquiryForm() {
           className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ocean transition-colors hover:text-navy"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          Start another enquiry
+          Send another enquiry
         </button>
       </div>
     );
@@ -111,7 +156,7 @@ export default function EnquiryForm() {
             Send an enquiry
           </h2>
           <p className="mt-0.5 text-[0.7rem] text-slate-500">
-            Enquiry only — nothing is sent or stored yet.
+            We&apos;ll call you back during opening hours.
           </p>
         </div>
       </div>
@@ -169,35 +214,6 @@ export default function EnquiryForm() {
         </div>
 
         <div>
-          <label htmlFor="interested-service" className={compactLabel}>
-            Service interested in <span aria-hidden="true">*</span>
-          </label>
-          <select
-            id="interested-service"
-            name="interested-service"
-            required
-            value={values.service}
-            onChange={(event) => update("service", event.target.value)}
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={errors.service ? "interested-service-error" : undefined}
-            className={`${compactField} ${errors.service ? "field-error" : ""}`}
-          >
-            <option value="">Choose a service</option>
-            <option value="General enquiry">General enquiry</option>
-            {allServices.map((service) => (
-              <option key={service.name} value={service.name}>
-                {service.name}
-              </option>
-            ))}
-          </select>
-          {errors.service ? (
-            <p id="interested-service-error" className="mt-1 text-[0.7rem] text-red-700">
-              {errors.service}
-            </p>
-          ) : null}
-        </div>
-
-        <div>
           <label htmlFor="enquiry-message" className={compactLabel}>
             Message <span aria-hidden="true">*</span>
           </label>
@@ -221,13 +237,26 @@ export default function EnquiryForm() {
         </div>
       </div>
 
-      <button type="submit" className="btn-primary mt-5 w-full !py-2.5">
+      {serverError ? (
+        <p
+          role="alert"
+          className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {serverError}
+        </p>
+      ) : null}
+
+      <button
+        type="submit"
+        disabled={submitting}
+        className="btn-primary mt-5 w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-70"
+      >
         <Send className="h-4 w-4" aria-hidden="true" />
-        Send Enquiry
+        {submitting ? "Sending…" : "Send Enquiry"}
       </button>
       <p className="mt-3 text-[0.7rem] leading-relaxed text-slate-500">
-        Enquiry form, not appointment booking. Confirmation only — delivery will
-        be enabled after the clinic confirms its preferred method.
+        For booking a visit, use the appointment page. For urgent needs, call the
+        clinic directly.
       </p>
     </form>
   );

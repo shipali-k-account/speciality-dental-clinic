@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 interface SectionHeadingProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   description?: string;
   align?: "left" | "center";
@@ -26,13 +26,18 @@ export default function SectionHeading({
         .filter(Boolean)
         .join(" ")}
     >
-      <span className={`eyebrow ${light ? "eyebrow-light" : ""}`}>{eyebrow}</span>
+      {eyebrow ? (
+        <span className={`eyebrow ${light ? "eyebrow-light" : ""}`}>{eyebrow}</span>
+      ) : null}
       <h2
         id={id}
         className={[
-          "mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.7rem]",
+          eyebrow ? "mt-5" : "",
+          "text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.7rem]",
           light ? "heading-gradient-light" : "heading-gradient",
-        ].join(" ")}
+        ]
+          .filter(Boolean)
+          .join(" ")}
       >
         {title}
       </h2>

@@ -7,12 +7,28 @@ import type {
   TeamMember,
 } from "@/types";
 
+const phoneDigits = (process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "").replace(
+  /\D/g,
+  "",
+);
+const whatsappDigits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(
+  /\D/g,
+  "",
+);
+
+function formatPhone(digits: string) {
+  return digits.length === 10
+    ? `${digits.slice(0, 5)} ${digits.slice(5)}`
+    : digits;
+}
+
 export const clinic = {
   name: "Smile Studio Dental Clinic",
   shortName: "Smile Studio",
   tagline: "Bright Smiles, Every Day.",
-  phoneDisplay: "98765 43210",
-  phoneHref: "tel:+919876543210",
+  phoneDisplay: formatPhone(phoneDigits) || "Call the clinic",
+  phoneHref: phoneDigits ? `tel:+91${phoneDigits}` : "/contact",
+  whatsappNumber: whatsappDigits,
   email: "hello@smilestudio.example",
   addressLines: [
     "2nd Floor, Sunshine Plaza",
@@ -66,6 +82,7 @@ export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Appointment", href: "/appointment" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ] as const;

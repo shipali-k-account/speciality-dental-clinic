@@ -1,59 +1,42 @@
 import { Clock3 } from "lucide-react";
 import { openingHours } from "@/lib/data";
 
-interface OpeningHoursProps {
-  dark?: boolean;
-}
-
-export default function OpeningHours({ dark = false }: OpeningHoursProps) {
+export default function OpeningHours() {
   return (
     <div>
-      <h3
-        className={`flex items-center gap-2 text-lg font-semibold tracking-tight ${
-          dark ? "text-white" : "text-navy"
-        }`}
-      >
-        <Clock3
-          className={`h-5 w-5 ${dark ? "text-sky-200" : "text-ocean"}`}
-          aria-hidden="true"
-        />
+      <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-navy">
+        <Clock3 className="h-5 w-5 text-ocean" aria-hidden="true" />
         Opening hours
       </h3>
-      <table className="mt-5 w-full text-sm">
-        <caption className="sr-only">Clinic opening hours by day</caption>
-        <tbody>
-          {openingHours.map((slot) => (
-            <tr
-              key={slot.day}
-              className={`border-b last:border-0 ${
-                dark ? "border-white/10" : "border-slate-200/80"
+      <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {openingHours.map((slot) => (
+          <li
+            key={slot.day}
+            className={`rounded-xl border px-3 py-2 ${
+              slot.closed
+                ? "border-navy/5 bg-white/40"
+                : slot.day === "Saturday"
+                  ? "border-ocean/25 bg-ocean/5"
+                  : "border-navy/5 bg-white/70"
+            }`}
+          >
+            <p className="text-[0.68rem] font-medium uppercase tracking-[0.1em] text-slate-400">
+              {slot.day}
+            </p>
+            <p
+              className={`mt-0.5 text-sm font-medium ${
+                slot.closed ? "text-slate-400" : "text-navy"
               }`}
             >
-              <th
-                scope="row"
-                className={`py-3 text-left font-medium ${
-                  dark ? "text-slate-200" : "text-navy"
-                }`}
-              >
-                {slot.day}
-              </th>
-              <td
-                className={`py-3 text-right ${
-                  slot.closed
-                    ? dark
-                      ? "text-slate-500"
-                      : "text-slate-400"
-                    : dark
-                      ? "text-sky-100"
-                      : "text-slate-600"
-                }`}
-              >
-                {slot.hours}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+              {slot.hours}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-[0.7rem] leading-relaxed text-slate-500">
+        Appointments are confirmed during opening hours. Call ahead for
+        same-day visits.
+      </p>
     </div>
   );
 }

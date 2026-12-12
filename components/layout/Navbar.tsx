@@ -8,8 +8,15 @@ import { Menu, X } from "lucide-react";
 import { clinic, navigation } from "@/lib/data";
 import CallClinicButton from "@/components/common/CallClinicButton";
 import ToothIcon from "@/components/common/ToothIcon";
+import AccountNav from "@/components/auth/AccountNav";
+import { SessionProvider } from "@/components/auth/SessionContext";
+import type { SessionUser } from "@/components/auth/SessionContext";
 
-export default function Navbar() {
+export default function Navbar({
+  initialUser,
+}: {
+  initialUser: SessionUser | null;
+}) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -22,13 +29,14 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || isOpen
-          ? "border-b border-white/10 bg-[#04121f]/85 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-          : "border-b border-white/10 bg-[#04121f]/35 backdrop-blur-md"
-      }`}
-    >
+    <SessionProvider initialUser={initialUser}>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-all duration-500 ${
+          scrolled || isOpen
+            ? "bg-navy/95 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+            : "bg-navy/85 backdrop-blur-md"
+        }`}
+      >
       <nav
         aria-label="Primary navigation"
         className="container-page flex h-20 items-center justify-between gap-6 py-3"
@@ -38,7 +46,7 @@ export default function Navbar() {
           className="group flex items-center gap-3 rounded-xl text-white"
           aria-label={`${clinic.name} — home`}
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-gradient-to-br from-sky-300/90 to-ocean/70 text-ink shadow-[0_8px_24px_-8px_rgba(90,200,240,0.8)] transition-transform duration-300 group-hover:-rotate-6">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/40 bg-gradient-to-br from-sky-300 to-ocean text-white shadow-[0_10px_24px_-10px_rgba(23,134,189,0.9)] transition-transform duration-300 group-hover:-rotate-6">
             <ToothIcon className="h-7 w-7" />
           </span>
           <span className="flex flex-col leading-none">
@@ -71,14 +79,15 @@ export default function Navbar() {
               >
                 {item.label}
                 {active ? (
-                  <span className="absolute inset-x-4 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-sky-300 to-transparent" />
+                  <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-sky-300" />
                 ) : null}
               </Link>
             );
           })}
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-2 lg:flex">
+          <AccountNav />
           <CallClinicButton
             variant="glass"
             label="Call Clinic"
@@ -110,7 +119,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t border-white/10 lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-navy lg:hidden"
           >
             <div className="container-page flex flex-col gap-1 py-5">
               {navigation.map((item) => {
@@ -134,13 +143,18 @@ export default function Navbar() {
                   </Link>
                 );
               })}
-              <div className="mt-3 px-1">
+              <div className="mt-3 grid gap-2 px-1">
+                <AccountNav
+                  variant="mobile"
+                  onNavigate={() => setIsOpen(false)}
+                />
                 <CallClinicButton className="w-full" />
               </div>
             </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+      </header>
+    </SessionProvider>
   );
 }

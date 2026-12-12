@@ -1,10 +1,18 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+}
+
 @theme inline {
   --color-background: #f3f9fc;
   --color-foreground: #0a2135;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-ink: #04121f;
   --color-navy: #0a2740;
   --color-ocean: #1786bd;
@@ -50,11 +58,11 @@ body {
 
 .section-shell {
   position: relative;
-  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  padding-block: clamp(3.25rem, 6vw, 5.5rem);
 }
 
 .home-sections .section-shell {
-  padding-block: clamp(2.75rem, 5vw, 5rem);
+  padding-block: clamp(2.25rem, 4vw, 3.75rem);
 }
 
 .glass {
@@ -113,17 +121,11 @@ body {
 }
 
 .heading-gradient {
-  background: linear-gradient(115deg, #04121f 12%, #0f5f8a 62%, #1786bd 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #06283d;
 }
 
 .heading-gradient-light {
-  background: linear-gradient(115deg, #ffffff 10%, #bfe9fa 60%, #6cc7e9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #eaf7ff;
 }
 
 .eyebrow {
@@ -228,6 +230,27 @@ body {
     radial-gradient(ellipse 60% 50% at 12% 8%, rgba(23, 134, 189, 0.32), transparent 70%),
     radial-gradient(ellipse 50% 45% at 92% 82%, rgba(69, 174, 213, 0.2), transparent 72%),
     linear-gradient(155deg, #04121f 0%, #07243b 52%, #04121f 100%);
+}
+
+.surface-light {
+  background:
+    radial-gradient(ellipse 55% 45% at 88% 0%, rgba(127, 212, 239, 0.28), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 0% 100%, rgba(23, 134, 189, 0.12), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f3f9fc 100%);
+}
+
+.surface-footer {
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 0%, rgba(23, 134, 189, 0.22), transparent 70%),
+    linear-gradient(180deg, #0a2740 0%, #062036 100%);
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(23, 134, 189, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 134, 189, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
 }
 
 .grid-glow {

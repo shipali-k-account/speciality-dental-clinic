@@ -7,13 +7,13 @@ import { clinic } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Gallery",
   description: `Browse illustrative stock photographs used by ${clinic.name} in this demo website, including treatment rooms, equipment and care areas.`,
+  alternates: { canonical: "/gallery" },
 };
 
 export default function GalleryPage() {
   return (
     <main id="main" className="flex-1">
       <PageIntro
-        eyebrow="Gallery"
         title="A look inside the clinic"
         description="Free stock photographs used for this demo website — treatment rooms, equipment and care areas. Select any image to view it larger."
       />

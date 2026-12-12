@@ -10,6 +10,7 @@ import { aboutImage, clinic, galleryImages, team } from "@/lib/data";
 export const metadata: Metadata = {
   title: "About Us",
   description: `Learn about ${clinic.name}, located in ${clinic.neighbourhood}, ${clinic.city}, and the range of dental care available.`,
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -18,13 +19,12 @@ export default function AboutPage() {
   return (
     <main id="main" className="flex-1">
       <PageIntro
-        eyebrow="About us"
         title={`A dental clinic in the heart of ${clinic.neighbourhood}`}
         description={`${clinic.name} is located in ${clinic.neighbourhood}, ${clinic.city}, offering a considered range of dental treatments with clear information and convenient opening hours.`}
       />
 
       <section className="section-shell bg-mist/40">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/80 shadow-[0_35px_80px_-45px_rgba(6,34,58,0.7)]">
             <Image
               src={aboutImage.src}
@@ -36,7 +36,6 @@ export default function AboutPage() {
           </div>
           <div>
             <SectionHeading
-              eyebrow="Our story"
               title={
                 <>
                   Focused on the care
@@ -65,7 +64,6 @@ export default function AboutPage() {
       <section className="section-shell">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Our team"
             title="Meet the people behind the smiles"
             description="A fictional team created for this demo website, here to show how team profiles would appear."
           />

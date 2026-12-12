@@ -35,7 +35,6 @@ export default function AboutPreview() {
 
         <div className="order-1 lg:order-2">
           <SectionHeading
-            eyebrow="About the clinic"
             title={
               <>
                 Dental care that keeps

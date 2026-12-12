@@ -28,11 +28,10 @@ const facts = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="surface-dark section-shell relative overflow-hidden text-white">
-      <div className="grid-glow pointer-events-none absolute inset-0" />
+    <section className="section-shell relative overflow-hidden bg-mist/60">
+      <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-sky-300/20 blur-3xl" />
       <div className="container-page relative">
         <SectionHeading
-          eyebrow="Why choose us"
           title={
             <>
               The details that make
@@ -40,16 +39,15 @@ export default function WhyChooseUs() {
             </>
           }
           description="Straightforward information about what the clinic offers and where to find it."
-          light
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(({ icon: Icon, title, text }) => (
-            <GlassCard key={title} dark className="p-6">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-sky-200">
+            <GlassCard key={title} className="p-6">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-ocean/20 bg-ocean/10 text-ocean">
                 <Icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-tight">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{text}</p>
+              <h3 className="mt-5 text-lg font-semibold tracking-tight text-navy">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
             </GlassCard>
           ))}
         </div>
