@@ -1,10 +1,9 @@
 import { MessageCircle } from "lucide-react";
 import { clinic } from "@/lib/data";
+import { whatsAppHref } from "@/lib/whatsapp";
 
 export default function WhatsAppCard() {
-  const message = encodeURIComponent(
-    `Hello ${clinic.name}, I have a question.`,
-  );
+  const message = `Hello ${clinic.name}, I have a question.`;
 
   return (
     <div className="rounded-3xl border border-ocean/15 bg-gradient-to-br from-sky-50/80 to-white/70 p-5 sm:p-6">
@@ -22,7 +21,7 @@ export default function WhatsAppCard() {
         </div>
       </div>
       <a
-        href={`https://wa.me/${clinic.whatsappNumber}?text=${message}`}
+        href={whatsAppHref(message)}
         target="_blank"
         rel="noopener noreferrer"
         className="btn-primary mt-4 w-full !py-2.5"

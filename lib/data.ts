@@ -11,11 +11,6 @@ const phoneDigits = (process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "").replace(
   /\D/g,
   "",
 );
-const whatsappDigits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(
-  /\D/g,
-  "",
-);
-
 function formatPhone(digits: string) {
   return digits.length === 10
     ? `${digits.slice(0, 5)} ${digits.slice(5)}`
@@ -28,7 +23,6 @@ export const clinic = {
   tagline: "Bright Smiles, Every Day.",
   phoneDisplay: formatPhone(phoneDigits) || "Call the clinic",
   phoneHref: phoneDigits ? `tel:+91${phoneDigits}` : "/contact",
-  whatsappNumber: whatsappDigits,
   email: "hello@smilestudio.example",
   addressLines: [
     "2nd Floor, Sunshine Plaza",

@@ -5,6 +5,7 @@ import CallClinicButton from "@/components/common/CallClinicButton";
 import ContactDetails from "@/components/contact/ContactDetails";
 import OpeningHours from "@/components/contact/OpeningHours";
 import EnquiryForm from "@/components/contact/EnquiryForm";
+import WhatsAppCard from "@/components/contact/WhatsAppCard";
 import { clinic } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function ContactPage() {
             <GlassCard className="p-7 sm:p-9">
               <OpeningHours />
             </GlassCard>
+            <WhatsAppCard />
           </div>
 
           <div className="space-y-6">

@@ -8,8 +8,9 @@ import {
   MessageCircle,
   RotateCcw,
 } from "lucide-react";
-import { allServices, clinic } from "@/lib/data";
+import { allServices } from "@/lib/data";
 import { timeSlots, todayInIST } from "@/lib/appointment-schema";
+import { whatsAppHref } from "@/lib/whatsapp";
 
 type FieldName =
   | "name"
@@ -79,12 +80,6 @@ function buildWhatsAppText(values: FormValues) {
   return lines.join("\n");
 }
 
-function whatsappHref(values: FormValues) {
-  return `https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(
-    buildWhatsAppText(values),
-  )}`;
-}
-
 const compactField = "field !px-3 !py-2 !text-[0.85rem]";
 const compactLabel = "mb-1 block text-xs font-medium text-navy";
 
@@ -112,7 +107,10 @@ export default function AppointmentForm() {
     setServerError("");
 
     const snapshot: FormValues = { ...values };
-    whatsappAnchor.current?.setAttribute("href", whatsappHref(snapshot));
+    whatsappAnchor.current?.setAttribute(
+      "href",
+      whatsAppHref(buildWhatsAppText(snapshot)),
+    );
     whatsappAnchor.current?.click();
 
     try {
@@ -188,7 +186,7 @@ export default function AppointmentForm() {
           </p>
         </div>
         <a
-          href={whatsappHref(booked)}
+          href={whatsAppHref(buildWhatsAppText(booked))}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-primary mt-4 w-full !py-2.5"

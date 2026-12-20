@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   CircleCheck,
   MessageCircle,
@@ -9,6 +9,7 @@ import {
   Send,
 } from "lucide-react";
 import { clinic } from "@/lib/data";
+import { whatsAppHref } from "@/lib/whatsapp";
 
 type FieldName = "name" | "phone" | "message";
 
@@ -43,6 +44,7 @@ export default function EnquiryForm() {
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const whatsappAnchor = useRef<HTMLAnchorElement>(null);
 
   const update = (field: FieldName, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -58,6 +60,15 @@ export default function EnquiryForm() {
 
     setSubmitting(true);
     setServerError("");
+
+    const snapshot: FormValues = { ...values };
+    whatsappAnchor.current?.setAttribute(
+      "href",
+      whatsAppHref(
+        `Hello ${clinic.name}, I'm ${snapshot.name.trim()}. ${snapshot.message.trim()}`,
+      ),
+    );
+    whatsappAnchor.current?.click();
 
     try {
       const response = await fetch("/api/contact", {
@@ -92,9 +103,7 @@ export default function EnquiryForm() {
   };
 
   if (submitted) {
-    const whatsappMessage = encodeURIComponent(
-      `Hello ${clinic.name}, I'm ${values.name.trim()}. ${values.message.trim()}`,
-    );
+    const whatsappMessage = `Hello ${clinic.name}, I'm ${values.name.trim()}. ${values.message.trim()}`;
 
     return (
       <div
@@ -117,7 +126,7 @@ export default function EnquiryForm() {
           </p>
         </div>
         <a
-          href={`https://wa.me/${clinic.whatsappNumber}?text=${whatsappMessage}`}
+          href={whatsAppHref(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-primary mt-4 w-full !py-2.5"
@@ -147,6 +156,15 @@ export default function EnquiryForm() {
       noValidate
       className="self-start rounded-3xl border border-white/80 bg-gradient-to-br from-white/85 to-sky-50/60 p-5 shadow-[0_25px_60px_-40px_rgba(6,34,58,0.7)] sm:p-6"
     >
+      <a
+        ref={whatsappAnchor}
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="hidden"
+      />
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ocean/10 text-ocean">
           <MessageSquareText className="h-5 w-5" aria-hidden="true" />

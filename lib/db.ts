@@ -31,6 +31,7 @@ export async function connectToDatabase() {
     cached.promise = mongoose.connect(uri, {
       dbName: process.env.MONGODB_DB || undefined,
       bufferCommands: false,
+      serverSelectionTimeoutMS: 10_000,
     });
   }
 
